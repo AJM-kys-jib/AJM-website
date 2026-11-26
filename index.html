@@ -1,0 +1,398 @@
+<title>Jib TriggerBot Key</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+  /* layout: centered card on deep-navy ground */
+  :root {
+    --bg:      #060810;
+    --surface: #0b0f1e;
+    --card:    #0f1428;
+    --border:  rgba(42,108,220,0.25);
+    --accent:  #2a6cdc;
+    --accent2: #4a90f0;
+    --fg:      #d0dcf4;
+    --fg-dim:  #5a6e96;
+    --green:   #22d47a;
+    --red:     #e03a3a;
+    --mono:    'JetBrains Mono', monospace;
+    --sans:    'Space Grotesk', system-ui, sans-serif;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-block: 2rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* animated grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(42,108,220,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42,108,220,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  /* logo / header */
+  .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    text-align: center;
+  }
+
+  .logo-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, #1a3a7a, #2a6cdc);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 0 32px rgba(42,108,220,0.4);
+    margin-bottom: .25rem;
+  }
+
+  .logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: #fff;
+  }
+
+  .logo p {
+    font-size: .85rem;
+    color: var(--fg-dim);
+  }
+
+  /* card */
+  .card {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(42,108,220,0.15);
+    border: 1px solid rgba(42,108,220,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--accent2);
+    margin-top: 2px;
+  }
+
+  .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    min-width: 0;
+  }
+
+  .step-body strong {
+    font-size: .9rem;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .step-body span {
+    font-size: .82rem;
+    color: var(--fg-dim);
+    line-height: 1.5;
+  }
+
+  /* key display box */
+  .key-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+
+  .key-text {
+    font-family: var(--mono);
+    font-size: .82rem;
+    color: var(--accent2);
+    word-break: break-all;
+    min-width: 0;
+    flex: 1;
+    letter-spacing: .03em;
+  }
+
+  .key-text.hidden-key {
+    filter: blur(5px);
+    user-select: none;
+    pointer-events: none;
+    color: var(--fg-dim);
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
+    background: rgba(42,108,220,0.15);
+    border: 1px solid rgba(42,108,220,0.3);
+    color: var(--accent2);
+    border-radius: 6px;
+    padding: .4rem .75rem;
+    font-family: var(--sans);
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .copy-btn:hover { background: rgba(42,108,220,0.28); border-color: rgba(42,108,220,0.6); }
+  .copy-btn.copied { background: rgba(34,212,122,0.15); border-color: rgba(34,212,122,0.4); color: var(--green); }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* locked overlay state */
+  .locked-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem;
+    background: rgba(224,58,58,0.08);
+    border: 1px solid rgba(224,58,58,0.2);
+    border-radius: 8px;
+    text-align: center;
+  }
+  .locked-notice .icon { font-size: 1.4rem; }
+  .locked-notice p { font-size: .82rem; color: #e07a7a; line-height: 1.5; }
+
+  /* unlock section */
+  #unlock-section {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  #unlock-section label {
+    font-size: .82rem;
+    color: var(--fg-dim);
+    font-weight: 500;
+  }
+
+  #passcode-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .65rem 1rem;
+    font-family: var(--mono);
+    font-size: .9rem;
+    color: var(--fg);
+    outline: none;
+    transition: border-color .15s;
+  }
+  #passcode-input:focus { border-color: var(--accent); }
+  #passcode-input.error { border-color: var(--red); }
+
+  .unlock-btn {
+    width: 100%;
+    padding: .75rem;
+    background: linear-gradient(135deg, #1a3a7a, var(--accent));
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-family: var(--sans);
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .15s, transform .1s;
+  }
+  .unlock-btn:hover { opacity: .9; }
+  .unlock-btn:active { transform: scale(.98); }
+
+  .err-msg {
+    font-size: .8rem;
+    color: var(--red);
+    text-align: center;
+  }
+  .err-msg:empty { display: none; }
+
+  /* success state */
+  #key-section { display: none; }
+  #key-section.visible { display: flex; flex-direction: column; gap: .75rem; }
+
+  .success-badge {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    background: rgba(34,212,122,0.08);
+    border: 1px solid rgba(34,212,122,0.25);
+    border-radius: 8px;
+    padding: .6rem 1rem;
+    font-size: .82rem;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  /* footer */
+  .footer {
+    font-size: .75rem;
+    color: var(--fg-dim);
+    text-align: center;
+  }
+</style>
+
+<div class="wrap">
+  <div class="logo">
+    <div class="logo-icon">🎯</div>
+    <h1>Jib TriggerBot</h1>
+    <p>License Key Portal</p>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <strong>Complete the verification</strong>
+        <span>You were sent here from the download page. If you haven't completed the verification yet, go back and finish it first.</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <strong>Enter the unlock code</strong>
+        <span>The unlock code was shown after you completed the verification.</span>
+      </div>
+    </div>
+
+    <div id="unlock-section">
+      <label for="passcode-input">Unlock code</label>
+      <input type="password" id="passcode-input" placeholder="Enter unlock code…" autocomplete="off" spellcheck="false">
+      <button class="unlock-btn" onclick="tryUnlock()">Reveal My Key</button>
+      <div class="err-msg" id="err-msg"></div>
+    </div>
+
+    <div id="key-section">
+      <div class="success-badge">✓ &nbsp;Verified — here is your license key</div>
+      <div class="key-box">
+        <span class="key-text" id="key-display"></span>
+        <button class="copy-btn" id="copy-btn" onclick="copyKey()">Copy</button>
+      </div>
+      <span style="font-size:.78rem;color:var(--fg-dim);line-height:1.5">
+        Paste this key into Jib TriggerBot when prompted. The key is HWID-locked — it will only work on the PC you activate it on.
+      </span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <strong>Paste into the app</strong>
+        <span>Open Jib TriggerBot, paste the key into the license field, and click Authenticate.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Jib TriggerBot · Keys are single-use and HWID-locked</div>
+</div>
+
+<script>
+  // ── CONFIG — edit these two values ──────────────────────────────────────────
+  // Map of  unlockCode → licenseKey
+  // Add one entry per key you generate in KeyAuth.
+  // The unlock code is what you put in work.ink (can be anything simple).
+  // The license key is what KeyAuth generates.
+  const KEYS = {
+    // "UNLOCK_CODE": "KEYAUTH_LICENSE_KEY",
+    // Example (replace with your real ones):
+    "AJM-JIB-TRIGGERBOT": "KEYAUTH-TRTLNZ-X7AUVL-JBZ40T-3RR8K7-S8HF4F-GQBE9S",
+  };
+  // ────────────────────────────────────────────────────────────────────────────
+
+  let revealedKey = "";
+
+  function tryUnlock() {
+    const code = document.getElementById("passcode-input").value.trim().toUpperCase();
+    const inp  = document.getElementById("passcode-input");
+    const err  = document.getElementById("err-msg");
+
+    if (!code) { err.textContent = "Please enter the unlock code."; return; }
+
+    if (KEYS[code]) {
+      revealedKey = KEYS[code];
+      inp.classList.remove("error");
+      err.textContent = "";
+      document.getElementById("unlock-section").style.display = "none";
+      document.getElementById("key-display").textContent = revealedKey;
+      document.getElementById("key-section").classList.add("visible");
+    } else {
+      inp.classList.add("error");
+      err.textContent = "Invalid unlock code. Check you completed the verification.";
+    }
+  }
+
+  function copyKey() {
+    const btn = document.getElementById("copy-btn");
+    navigator.clipboard.writeText(revealedKey).then(() => {
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 2000);
+    }).catch(() => {
+      // fallback: select the text
+      const el = document.getElementById("key-display");
+      const range = document.createRange();
+      range.selectNode(el);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    });
+  }
+
+  document.getElementById("passcode-input").addEventListener("keydown", e => {
+    if (e.key === "Enter") tryUnlock();
+  });
+</script>
